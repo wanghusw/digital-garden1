@@ -37,20 +37,20 @@ brew upgrade # 更新所有安装过的软件
 - 参考资料：
   - [MacOS下升级Git版本-CSDN博客](https://blog.csdn.net/DavidHuang2017/article/details/105537479/)
   - [M1/M2芯片Macbook Git安装和使用 - 掘金](https://juejin.cn/post/7126366777277169678)
-- 源
-	- [HomebrewCN: Homebrew 国内安装脚本，快速部署 brew ，国内镜像](https://gitee.com/cunkai/HomebrewCN)
-- 参考资料
-	- [Homebrew国内如何自动安装（国内地址）（Mac OS） - 知乎](https://zhuanlan.zhihu.com/p/111014448)
-	- [macOS 常见错误说明](https://gitee.com/cunkai/HomebrewCN/blob/master/error.md)
-	- [HomebrewCN: Homebrew 国内安装脚本，快速部署 brew ，国内镜像](https://gitee.com/cunkai/HomebrewCN)
-	- [Homebrew 主页 — The Missing Package Manager for macOS (or Linux)](https://brew.sh/)
-	- [Homebrew Documentation](https://docs.brew.sh/) Homebrew 官方文档，很多内容可以从这里找到，以下摘出来的几个链接也是从这里获得。2024-10-05 21:03:19
-	- [Homebrew Formulae](https://formulae.brew.sh/)
-	- [Homebrew Blog](https://brew.sh/blog/)
-	- [Installation — Homebrew Documentation](https://docs.brew.sh/Installation)
-	- [How do I update my local packages?](https://docs.brew.sh/FAQ#how-do-i-update-my-local-packages)
-	- [Homebrew terminology](https://docs.brew.sh/Formula-Cookbook#homebrew-terminology)
-	- [Homebrew 中文网](https://brew.idayer.com/)
-	-
--
+
+## 源
+- [HomebrewCN: Homebrew 国内安装脚本，快速部署 brew ，国内镜像](https://gitee.com/cunkai/HomebrewCN)
+
+## 参考资料
+- [Homebrew国内如何自动安装（国内地址）（Mac OS） - 知乎](https://zhuanlan.zhihu.com/p/111014448)
+- [macOS 常见错误说明](https://gitee.com/cunkai/HomebrewCN/blob/master/error.md)
+- [HomebrewCN: Homebrew 国内安装脚本，快速部署 brew ，国内镜像](https://gitee.com/cunkai/HomebrewCN)
+- [Homebrew 主页 — The Missing Package Manager for macOS (or Linux)](https://brew.sh/)
+- [Homebrew Documentation](https://docs.brew.sh/) Homebrew 官方文档，很多内容可以从这里找到，以下摘出来的几个链接也是从这里获得。2024-10-05 21:03:19
+- [Homebrew Formulae](https://formulae.brew.sh/)
+- [Homebrew Blog](https://brew.sh/blog/)
+- [Installation — Homebrew Documentation](https://docs.brew.sh/Installation)
+- [How do I update my local packages?](https://docs.brew.sh/FAQ#how-do-i-update-my-local-packages)
+- [Homebrew terminology](https://docs.brew.sh/Formula-Cookbook#homebrew-terminology)
+- [Homebrew 中文网](https://brew.idayer.com/)
 - [Mac下的包管理神器，Homebrew最全入门指南_homebrew core-CSDN博客](https://blog.csdn.net/weixin_41192342/article/details/127917569)

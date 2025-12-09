@@ -8,7 +8,7 @@
 - ```
   git --version # 返回 git 版本
    ```
-- [将 macOS 的自带 Git 换到 homebrew 安装的 Git](((67afff81-317f-4bf4-bc09-665b0d44d4e6)))
+- [[homebrew#将 macOS 的自带 Git 换到 homebrew 安装的 Git|将 macOS 的自带 Git 换到 homebrew 安装的 Git]]
 
 ### 03 使用 Git 之前需要做的最小配置
 			- 配置 user.name 和 user.email
