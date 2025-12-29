@@ -16,14 +16,14 @@ lastmod: 2025-12-29
 ### 02 安装 Git
 
 - https://git-scm.com/book/zh/v2/起步-安装-Git
-- ```
-  git --version # 返回 git 版本
+- ```text
+  git --version # 返回 git 版本  
   ```
 - [[homebrew#将 macOS 的自带 Git 换到 homebrew 安装的 Git|将 macOS 的自带 Git 换到 homebrew 安装的 Git]]
 
 ### 03 使用 Git 之前需要做的最小配置
 - 配置 user.name 和 user.email
-  ```
+  ```text
   git config --global user.name 'your_name'
   git config --global user.email 'your_email@domain.com'
   # 还可以设置 local（只对某个仓库有效）、system（对系统所有登录的用户有效，基本不用）域下的名称和邮箱
@@ -33,7 +33,7 @@ lastmod: 2025-12-29
 ### 04 创建第一个仓库并配置 local 用户信息
 
 - 本节提及的 git 命令
-  ```
+  ```text
   git init your_prohect # 创建项目文件夹
   git add               # 增加文件
   git commit            # 建立一次提交
@@ -52,7 +52,7 @@ lastmod: 2025-12-29
 ### 05 通过几次 commit 来认识工作区和暂存区
 
 - 本节提及的 git 命令
-  ```
+  ```text
   git add -u # 将已被 git 管理的文件一起提交到暂存区，u 代表 update
   ```
 
@@ -69,7 +69,7 @@ lastmod: 2025-12-29
 ### 06 给文件重命名的简便方法
 
 - 本节提及的 git 命令
-  ```
+  ```text
   git rm           #移除文件
   git mv           #重命名文件
   git reset --hard #用的时候需要注意，暂存区工作路径上所有的变更都会被清理掉
@@ -80,7 +80,7 @@ lastmod: 2025-12-29
 ### 07 通过 git log 查看版本演变历史
 
 - 本节提到的 git 命令
-  ```
+  ```text
   git log               # 什么参数都不加的话，指向的是当前分支，查看当前分支的历史信息
   git log --all         # 显示所有分支
   git log --all --graph # 图形化显示所有分支
@@ -99,7 +99,7 @@ lastmod: 2025-12-29
 ### 08 gitk：通过图形界面工具来查看版本历史
 
 - `zsh: command not found: gitk`，为 macOS 安装 gitk：
-  ```
+  ```text
   brew install git      # 更新 git
   brew install git-gui  # 安装 gitk
   ```
@@ -109,7 +109,7 @@ lastmod: 2025-12-29
 ### 09 探秘 .git 目录（裸仓库）
 
 - 本节提到的 git 命令
-  ```
+  ```text
   git branch -av      # 查看有多少分支
   git checkout 分支名 # 切换分支命令
   git cat-file -t     # 查看对象类型（tree、blob、commit）
@@ -131,7 +131,7 @@ lastmod: 2025-12-29
 
 ### 11 小练习：数一数 tree 的个数
 
-```
+```text
 echo "hello, world" > readme  # 在当前目录创建一个名为 readme 的文件，文件内容是：hello world，这里需要注意的是如果 readme 文件已存在，会被完全覆盖，所以更好的替代方案是使用以下代码：
 echo "hello, world" >> readme # hello, world 会被追加在文件末尾
 find .git/objects -type f     # 查找 objects 目录下所有普通文件
@@ -140,7 +140,7 @@ find .git/objects -type f     # 查找 objects 目录下所有普通文件
 ### 12 分离头指针情况下的注意事项
 
 - 本节提到的 git 命令  
-  ```
+  ```text
   git branch -av                 # 查看有多少分支
   git checkout 分支名            # 切换分支命令
   git checkout 某个commit        # 切换到分离头指针状态
@@ -153,7 +153,7 @@ find .git/objects -type f     # 查找 objects 目录下所有普通文件
 ### 13 进一步理解 HEAD 和 branch
 
 - 本节提到的 git 命令
-  ```
+  ```text
   git branch -av # 查看目前有多少分支，分支前面的 * 指示当前处于的分支
   git checkout -b <新分支名> <某个分支/某个commit> #从某个分支或 commit 创建新分支并切换到这个分支
   git log -n4 # 显示最近的 4 条，想显示最近的几条，就把数字改成几
@@ -169,7 +169,7 @@ find .git/objects -type f     # 查找 objects 目录下所有普通文件
 ### 14 怎么删除不需要的分支？
 
 - 本节提到的 git 命令
-  ```
+  ```text
   git branch -d <分支名> #删除分支
   git branch -D <分支名> #删除分支，如果以上的命令告警说分支没有被合并，并且确认风险，那可以使用这个命令将分支删除
   ```
@@ -177,28 +177,28 @@ find .git/objects -type f     # 查找 objects 目录下所有普通文件
 ### 15 怎么修改最新 commit 的 message？
 
 - 本节提到的 git 命令
-  ```
+  ```text
   git commit --amend # 对最近提交的 commit 的 message 进行修改
   git log -1 # 最近一次提交
   ```
 
 ### 16 怎么修改老旧 commit 的 message？
 - 本节提到的 git 命令
-  ```
+  ```text
   git rebase -i <commit> # 变基，commit 要选择想要进行操作的对象的父亲，独自操作时可以这样进行变基，但是对于已提交到团队的分支上，就不能这样轻易的变基了。
   ```
 
 ### 17 怎样把连续的多个 commit 整理成 1 个？
 
 - 本节提到的 git 命令
-  ```
+  ```text
   git rebase -i <commit> # 变基
   ```
 
 ### 18 怎样把间隔的多个 commit 整理成 1 个？
 
 - 本节提到的 git  命令
-  ```
+  ```text
   git rebase -i <commit> # 变基
   ```
 - 在把间隔的多个 commit 整理成 1 个的时候，要把他们放在一起。
@@ -209,46 +209,46 @@ find .git/objects -type f     # 查找 objects 目录下所有普通文件
 
 ### 20 怎么比较工作区和暂存区所含文件的差异？
 
-```
+```text
 git diff            # 比较工作区和暂存区的所有文件差异
 git diff --<文件名> # 比较工作区和暂存区的某个文件差异（也可以比较多个文件的差异）
 ```
 
 ### 21 如何让暂存区恢复为和 HEAD 一样（取消某个文件的暂存状态，保留工作区的修改）
 
-```
+```text
 git restore --staged <file> # 将某个文件从暂存区移除，但保留工作目录中的修改，如果不加 <file> 参数，会对当前目录下所有文件取消暂存；这是一个新版本 git 推荐的命令，专门用于「恢复」工作区和暂存区的状态，相比旧命令更直观安全。    
 git reset HEAD <file>       # 等价于以上命令，但这个命令功能更复杂（还可以用于移动 HEAD、回退提交等）。
 ```
 
 ### 22 如何让工作区的文件恢复为和暂存区一样？（从暂存区恢复到工作区，保留暂存区）
 
-```
+```text
 git restore <file>     # 将某个文件从暂存区恢复到工作区，工作区之前的修改将被丢弃， 在新版本的 git 中更推荐。
 git checkout -- <file> # 等价于以上命令，逐渐被以上命令替代。
 ```
 
 ### 23 怎样取消暂存区部分文件的更改？
 
-```
+```text
 git restore --staged <file> # 可以同时多个文件，文件名之间加空格
 ```
 
 ### 24 消除最近的几次提交
 
-```
+```text
 git reset --hard <commit> # HEAD 改变，暂存区重置，工作区也重置，都恢复到重置的那个 commit 的情况，谨慎使用‼
 ```
 
 ### 25 看看不同提交的指定文件的差异
 
-```
+```text
 git diff <branch|commit> <branch|commit> --<file>
 ```
 
 ### 26 正确删除文件的方法
 
-```
+```text
 git rm <file> # 既“取消跟踪”又“物理删除”文件
 git rm --cached <file> # 仅停止跟踪，但保留本地文件
 ```
@@ -256,7 +256,7 @@ git rm --cached <file> # 仅停止跟踪，但保留本地文件
 ### 27 开发中临时加塞了紧急任务怎么处理？
 
 - `git stash` 用于临时保存工作目录的修改
-- ```
+- ```text
   git stash save "描述你保存的内容" # 保存并添加描述信息
   git stash --staged                # 仅保存暂存区的修改
   git stash list                    # 查看保存的列表
@@ -307,8 +307,3 @@ git rm --cached <file> # 仅停止跟踪，但保留本地文件
 ### 45 开源项目怎么保证代码质量？
 
 ### 46 为何需要组织类型的仓库？
-
-
-
-一些参考资料：
-	- [Git教程 - 廖雪峰的官方网站](https://liaoxuefeng.com/books/git/introduction/index.html)

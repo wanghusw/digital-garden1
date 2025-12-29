@@ -14,6 +14,7 @@ git reflog
 - [[《GitHub入门与实践》读书笔记]]
 - [Pro Git](https://git-scm.com/book/zh/v2)
 - [Learn Git Branching](https://learngitbranching.js.org/?locale=zh_CN)
+- [Git教程 - 廖雪峰的官方网站](https://liaoxuefeng.com/books/git/introduction/index.html)
 
 ## 问题解决
 

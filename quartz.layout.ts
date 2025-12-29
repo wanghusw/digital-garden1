@@ -1,5 +1,7 @@
 import { PageLayout, SharedLayout } from "./quartz/cfg"
 import * as Component from "./quartz/components"
+import { RecentNotes } from "./quartz/components/RecentNotes"
+
 
 // components shared across all pages
 export const sharedPageComponents: SharedLayout = {
@@ -25,6 +27,14 @@ export const defaultContentPageLayout: PageLayout = {
     Component.ContentMeta(),
     Component.TagList(),
   ],
+  afterBody: [
+    Component.RecentNotes({
+      title: "最新文章",
+      limit: 5,
+      showTags: false,
+      linkToMore: "/notes" // 确保 /notes 页面存在
+    })
+  ],
   left: [
     Component.PageTitle(),
     Component.MobileOnly(Component.Spacer()),
@@ -39,6 +49,12 @@ export const defaultContentPageLayout: PageLayout = {
       ],
     }),
     Component.Explorer(),
+    Component.RecentNotes({
+      title: "最新文章",
+      limit: 3,
+      showTags: false,
+      linkToMore: "/Inbox" // 确保 /notes 页面存在
+    })
   ],
   right: [
     Component.Graph(),
