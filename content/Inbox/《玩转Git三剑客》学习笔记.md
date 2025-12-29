@@ -45,7 +45,7 @@
   git add -u # 将已被 git 管理的文件一起提交到暂存区，u 代表 update
   ```
 
-- `mkdir` 创建目录
+- `mkdir` 创建目录（创建文件夹）
 - 如何使用 Vim 编辑器
   - `vi` 打开文件
   - `:q` 退出当前窗口
@@ -166,27 +166,138 @@ find .git/objects -type f     # 查找 objects 目录下所有普通文件
 ### 15 怎么修改最新 commit 的 message？
 
 - 本节提到的 git 命令
-	```
-	git commit --amend # 对最近提交的 commit 的 message 进行修改
-	git log -1 # 最近一次提交
-	```
+  ```
+  git commit --amend # 对最近提交的 commit 的 message 进行修改
+  git log -1 # 最近一次提交
+  ```
 
 ### 16 怎么修改老旧 commit 的 message？
 - 本节提到的 git 命令
-	```
-	git rebase -i <commit> # 变基，commit 要选择想要进行操作的对象的父亲，独自操作时可以这样进行变基，但是对于已提交到团队的分支上，就不能这样轻易的变基了。
-	```
+  ```
+  git rebase -i <commit> # 变基，commit 要选择想要进行操作的对象的父亲，独自操作时可以这样进行变基，但是对于已提交到团队的分支上，就不能这样轻易的变基了。
+  ```
 
 ### 17 怎样把连续的多个 commit 整理成 1 个？
-			- 本节提到的 git 命令
-			  ```
-			  git rebase -i <commit> # 变基
-			  ```
-- LATER 2025-03-08 记录
-  SCHEDULED: <2025-03-08 Sat>
-	- 二、独自使用 Git 时的常见场景
-		- 05 怎样把间隔的多个 commit 整理成 1 个？
-			- 本节提到的 git  命令
--
-- 一些参考资料：
+
+- 本节提到的 git 命令
+  ```
+  git rebase -i <commit> # 变基
+  ```
+
+### 18 怎样把间隔的多个 commit 整理成 1 个？
+
+- 本节提到的 git  命令
+  ```
+  git rebase -i <commit> # 变基
+  ```
+- 在把间隔的多个 commit 整理成 1 个的时候，要把他们放在一起。
+
+### 19 怎么比较暂存区和 HEAD 所含文件的差异？
+
+`git diff --cached` 比较暂存区和 HEAD 的差别，如果返回是空值，说明暂存区和 HEAD 一致
+
+### 20 怎么比较工作区和暂存区所含文件的差异？
+
+```
+git diff            # 比较工作区和暂存区的所有文件差异
+git diff --<文件名> # 比较工作区和暂存区的某个文件差异（也可以比较多个文件的差异）
+```
+
+### 21 如何让暂存区恢复为和 HEAD 一样（取消某个文件的暂存状态，保留工作区的修改）
+
+```
+git restore --staged <file> # 将某个文件从暂存区移除，但保留工作目录中的修改，如果不加 <file> 参数，会对当前目录下所有文件取消暂存；这是一个新版本 git 推荐的命令，专门用于「恢复」工作区和暂存区的状态，相比旧命令更直观安全。    
+git reset HEAD <file>       # 等价于以上命令，但这个命令功能更复杂（还可以用于移动 HEAD、回退提交等）。
+```
+
+### 22 如何让工作区的文件恢复为和暂存区一样？（从暂存区恢复到工作区，保留暂存区）
+
+```
+git restore <file>     # 将某个文件从暂存区恢复到工作区，工作区之前的修改将被丢弃， 在新版本的 git 中更推荐。
+git checkout -- <file> # 等价于以上命令，逐渐被以上命令替代。
+```
+
+### 23 怎样取消暂存区部分文件的更改？
+
+```
+git restore --staged <file> # 可以同时多个文件，文件名之间加空格
+```
+
+### 24 消除最近的几次提交
+
+```
+git reset --hard <commit> # HEAD 改变，暂存区重置，工作区也重置，都恢复到重置的那个 commit 的情况，谨慎使用‼
+```
+
+### 25 看看不同提交的指定文件的差异
+
+```
+git diff <branch|commit> <branch|commit> --<file>
+```
+
+### 26 正确删除文件的方法
+
+```
+git rm <file> # 既“取消跟踪”又“物理删除”文件
+git rm --cached <file> # 仅停止跟踪，但保留本地文件
+```
+
+### 27 开发中临时加塞了紧急任务怎么处理？
+
+- `git stash` 用于临时保存工作目录的修改
+- ```
+  git stash save "描述你保存的内容" # 保存并添加描述信息
+  git stash --staged                # 仅保存暂存区的修改
+  git stash list                    # 查看保存的列表
+  git stash apply                   # 恢复但不删除
+  git stash pop                     # 恢复并删除
+  git stash show                    # 在恢复前确认内容
+  ```
+- 不要积攒太多的 stash，要及时清理
+
+### 28 如何指定不需要 git 管理的文件？
+
+使用 `.gitignore` 文件
+
+### 29 如何将 Git 仓库备份到本地
+
+在本地建立一个备份文件夹，在备份文件夹目录下执行 `git clone --bare <要备份的仓库文件夹协议地址> <备份文件夹名称>` 将其备份到备份文件夹，协议有哑协议和智能协议：
+- /path/to/repo.git 哑协议
+- file:///path/to/repo.git 智能协议
+
+## 三、Git 与 GitHub 的简单同步
+
+### 30 注册一个 GitHub 账号
+
+### 31 配置公私钥
+
+### 32 在 GitHub 上创建个人仓库
+
+### 33 把本地仓库同步到 GitHub
+
+## 四、Git 多人单分支集成协作时 的常见场景
+
+### 
+
+## 五、Git 集成使用禁忌
+
+## 六、初识 GitHub
+
+### 41 GitHub 为什么会火？
+
+### 42 GitHub 都有哪些核心功能？
+
+### 43 怎么快速淘到感兴趣的开源项目？
+
+搜索 `关键词 in:readme stars:>1000`
+
+### 44 怎样在 GitHub 上搭建个人博客
+
+### 45 开源项目怎么保证代码质量？
+
+### 46 为何需要组织类型的仓库？
+
+
+
+一些参考资料：
 	- [Git教程 - 廖雪峰的官方网站](https://liaoxuefeng.com/books/git/introduction/index.html)
